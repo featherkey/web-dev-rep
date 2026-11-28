@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.DS_Store
+.env
+
+# Yarn Berry (из папки infra)
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/sdks
+!.yarn/versions
+.pnp.*
