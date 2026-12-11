@@ -1,24 +1,102 @@
-"use strict";
-function arrowFn() {
-    console.log('arrow');
+const CREDENTIALS = {
+    email: 'secret@secret.ru',
+    password: 'secret',
+};
+export function validateEmail(email) {
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+        return { isValid: false, errorMessage: 'Неверный email' };
+    }
+    return { isValid: true };
 }
-function onMainClick() {
-    console.log('мейн');
+export function validatePassword(password) {
+    if (password.length < 6) {
+        return { isValid: false, errorMessage: 'Пароль минимум 6 символов' };
+    }
+    return { isValid: true };
 }
-function onCardClick() {
-    console.log('кард');
+function showMsg(text, type = 'info') {
+    const el = document.getElementById('msg');
+    if (!el)
+        return;
+    el.textContent = text;
+    el.style.color = type === 'error' ? '#dc2626' : type === 'success' ? '#16a34a' : '#333';
 }
-function onMaxBtnClick() {
-    console.log('макс');
-    arrowFn();
+function setLoading(btn, isLoading) {
+    btn.classList.toggle('loading', isLoading);
+    btn.disabled = isLoading;
 }
-function onHseClick() {
-    const HSE = document.querySelector('#Hse');
-    if (HSE) {
-        HSE.style.color = "red";
+function shakeForm() {
+    const card = document.querySelector('.card');
+    if (!card)
+        return;
+    card.classList.add('shake');
+    setTimeout(() => card.classList.remove('shake'), 400);
+}
+export function saveCreds(email, remember) {
+    if (remember) {
+        localStorage.setItem('savedEmail', email);
+    }
+    else {
+        localStorage.removeItem('savedEmail');
     }
 }
-document.querySelector('.main')?.addEventListener('click', onMainClick);
-document.querySelector('#btnMax')?.addEventListener('click', onMaxBtnClick);
-document.querySelector('#Hse')?.addEventListener('click', onHseClick);
+export function loadCreds() {
+    return localStorage.getItem('savedEmail') || '';
+}
+export const checkCreds = (email, password) => email === CREDENTIALS.email && password === CREDENTIALS.password;
+document.addEventListener('DOMContentLoaded', () => {
+    const form = document.getElementById('loginForm');
+    const emailInput = document.getElementById('email');
+    const pwdInput = document.getElementById('password');
+    const rememberInput = document.getElementById('remember');
+    const submitBtn = document.getElementById('submitBtn');
+    emailInput.value = loadCreds();
+    if (emailInput.value) {
+        rememberInput.checked = true;
+    }
+    let maxClickCount = 0;
+    document.querySelectorAll('button[type="button"]').forEach((b) => {
+        b.addEventListener('click', () => {
+            if (b.id === 'btnMax') {
+                maxClickCount++;
+                if (maxClickCount >= 10) {
+                    showMsg('Здесь нет пасхалки', 'info');
+                    maxClickCount = 0;
+                    return;
+                }
+            }
+            showMsg(`${b.textContent} будет, но потом когда-нибудь`, 'info');
+        });
+    });
+    form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = emailInput.value.trim();
+        const pwd = pwdInput.value;
+        const emailValidation = validateEmail(email);
+        if (!emailValidation.isValid) {
+            showMsg(emailValidation.errorMessage, 'error');
+            shakeForm();
+            return;
+        }
+        const pwdValidation = validatePassword(pwd);
+        if (!pwdValidation.isValid) {
+            showMsg(pwdValidation.errorMessage, 'error');
+            shakeForm();
+            return;
+        }
+        setLoading(submitBtn, true);
+        setTimeout(() => {
+            if (checkCreds(email, pwd)) {
+                showMsg('Успешный вход!', 'success');
+                saveCreds(email, rememberInput.checked);
+            }
+            else {
+                showMsg('Неверный логин или пароль', 'error');
+                shakeForm();
+            }
+            setLoading(submitBtn, false);
+        }, 800);
+    });
+});
 //# sourceMappingURL=index.js.map
