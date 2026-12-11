@@ -41,8 +41,19 @@ document.addEventListener('DOMContentLoaded', () => {
   emailInput.value = loadCreds();
   if (emailInput.value) rememberInput.checked = true;
 
+  let maxClickCount = 0;
   document.querySelectorAll('button[type="button"]').forEach(b => {
-    b.addEventListener('click', () => showMsg(`${b.textContent} — демо`, 'info'));
+    b.addEventListener('click', () => {
+        if (b.id === 'btnMax'){
+            maxClickCount++
+            if (maxClickCount >= 10) {
+                showMsg('Здесь нет пасхалки', 'info')
+                maxClickCount = 0
+                return
+            }
+        }
+        showMsg(`${b.textContent} будет, но потом когда-нибудь`, 'info')
+    });
   });
 
   form.addEventListener('submit', (e) => {

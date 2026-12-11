@@ -37,6 +37,13 @@ header {
   align-items: center;
   height: 50px;
   padding-left: 20px;
+  gap: 20px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif
+}
+
+header img {
+  width: 40px;
+  height: 40px;
 }
 
 footer {
@@ -47,6 +54,7 @@ footer {
   align-items: center;
   height: 50px;
   padding-right: 20px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
 .main {
