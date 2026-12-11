@@ -1,34 +1,45 @@
 <!DOCTYPE html>
 <html>
     <head>
-        <title>Привет</title>
-        <link rel="stylesheet" href = "./styles.css"/>
+        <title>RuSteam</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="./styles.css"/>
         <script src="index.js" defer></script>
     </head>
     <body>
         <header>
-            Шапка
+            RuSteam
         </header>
-        <main class="main" onclick="onMainClick()">
-            <div class="card outline" onclick="onCardClick()">
-                <h4 class="card-header">Sign in</h4>
-                <div>
-                    <button onclick="onMaxBtnClick()" id="btnMax">Max</button>
-                    <button>VK</button>
-                </div>                
-                <label>или</label>
-                <input type="email">
-                <input type="password">
-                <div>
-                    <input type="checkbox">
-                    <label>Запомнить меня</label>    
-                </div>
-                <button id="Hse" onclick="onHseClick()">Войти</button>
-
-            </div>            
+        <main class="main">
+            <div class="card outline">
+                <form id="loginForm" novalidate>
+                    <h4 class="card-header">Вход</h4>
+                        <div class="inputs">
+                            <div class="btnsAndOr">
+                                <div class="sign-buttons">
+                                    <button type="button" id="btnMax">Max</button>
+                                    <button type="button" id="btnVk">VK</button>
+                                </div>
+                                <label>Или</label>
+                            </div>
+                            <label for="email">Войдите, используя почту</label>
+                            <input type="email" id="email" name="email" required autocomplete="email">
+                            <label for="password">Пароль</label>
+                            <input type="password" id="password" name="password" required autocomplete="current-password">
+                            <div class="rememberDiv">
+                                <input type="checkbox" id="remember" name="remember">
+                                <label for="remember">Запомнить меня</label>
+                            </div>
+                        </div>
+                        <div class="submitDiv">
+                            <button type="submit" id="submitBtn">Войти</button>
+                        </div>
+                    <div id="msg" aria-live="polite"></div>
+                </form>
+            </div>
         </main>
         <footer>
-            Подвал
+            Гос программа "импортозамещение 3.0"
         </footer>
     </body>
 </html>
