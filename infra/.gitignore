@@ -15,3 +15,10 @@ node_modules
 
 #!.yarn/cache
 .pnp.*
+
+# Build outputs
+dist/
+*.d.ts
+*.js
+*.js.map
+*.d.ts.map
